@@ -8,23 +8,23 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const items = [
-  { name: "Groom", img: groom, to: "/category/groom", tone: "bg-primary", tile: "" },
+  { name: "Grooming", img: groom, to: "/category/groom", tone: "bg-primary", tile: "" },
   {
-    name: "Collar",
+    name: "Collars",
     img: collar,
     to: "/category/collar",
     tone: "bg-accent",
     tile: "lg:aspect-[8/5] lg:mt-8",
   },
-  { name: "Bed", img: bed, to: "/category/bed", tone: "bg-primary", tile: "lg:mt-2" },
+  { name: "Beds", img: bed, to: "/category/bed", tone: "bg-primary", tile: "lg:mt-2" },
   {
-    name: "Retractable Leash",
+    name: "Toys",
     img: bone,
-    to: "/category/dogs",
+    to: "/category/toys",
     tone: "bg-accent",
     tile: "lg:aspect-[8/5] lg:mt-12",
   },
-  { name: "Foods", img: food, to: "/category/foods", tone: "bg-primary", tile: "lg:mt-4" },
+  { name: "Food", img: food, to: "/category/foods", tone: "bg-primary", tile: "lg:mt-4" },
 ];
 
 export function Categories() {
