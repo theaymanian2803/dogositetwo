@@ -5,9 +5,9 @@ A sellable pet-supply storefront: TanStack Start + React 19 + Tailwind v4 + libS
 ## 1. Run it
 
 ```sh
-bun install
 bun run dev
 ```
+Dependencies install automatically on the first `bun run dev`; run `bun install` yourself if you prefer to fetch them up front.
 
 Open `http://localhost:8080`. The first page request creates `.data/petpals-green.db` and seeds the 13-product pet catalog, pages and homepage sections.
 
@@ -25,10 +25,6 @@ The password is stored as a PBKDF2 hash, never plaintext. Rotate it in **Admin �
 Optional: set `OWNER_SETUP_KEY` in the environment to require a setup key on that first-run form.
 
 The first admin visit starts a seven-step guided tour (dashboard → page controls → products → settings → setup). Finish or skip it; restart it any time from **Setup → Restart tour**.
-
-## Public admin demo
-
-Visitors can choose **See the admin** in the storefront header to walk through the real PetPals admin without signing in. The session is read-only and ends when the tour is closed or the visitor leaves the admin. Manage availability in **Admin → Setup** or set `DEMO_TOUR=0` to disable it for a deployment. The final card links to the PetPals store and hosting offer; buyers receive their activation key by email.
 
 ## 3. What you can control
 
@@ -157,3 +153,8 @@ bun run build
 ```
 
 Then sign in, edit a product, change a page section, place a test order and confirm it appears under Orders.
+
+
+## Public admin demo
+
+Visitors can choose **See the admin** in the storefront header to walk through the real PetPals admin without signing in. The session is read-only and ends when the tour is closed or the visitor leaves the admin. Manage availability in **Admin → Setup** or set `DEMO_TOUR=0` to disable it for a deployment. The final card links to the PetPals store and hosting offer; buyers receive their activation key by email.

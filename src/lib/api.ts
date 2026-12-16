@@ -12,6 +12,7 @@ import {
 import type { StoreSettings } from "@/lib/store-settings";
 import type { Product } from "@/lib/storefront";
 import {
+  AuthError,
   authenticate,
   clearSessionCookie,
   completePasswordReset,
@@ -33,6 +34,7 @@ import {
   toggleWishlist,
 } from "@/server/commerce";
 import { ensureDatabase, getDb } from "@/server/db";
+import { assertCheckoutOpen } from "@/server/license";
 import { getSettings } from "@/server/settings";
 import { CheckoutValidationError, DatabaseUnavailableError, placeOrder } from "@/server/orders";
 
@@ -152,6 +154,7 @@ export const createOrderFn = createServerFn({ method: "POST" })
     try {
       const client = await getDb();
       const user = await currentUser();
+      await assertCheckoutOpen();
       const result = await placeOrder({ ...data, ...(user ? { userId: user.id } : {}) }, client);
       return {
         ok: true as const,
@@ -162,6 +165,9 @@ export const createOrderFn = createServerFn({ method: "POST" })
     } catch (error) {
       if (error instanceof CheckoutValidationError) {
         return { ok: false as const, errors: error.errors };
+      }
+      if (error instanceof AuthError) {
+        return { ok: false as const, errors: [{ field: "form", message: error.message }] };
       }
       if (error instanceof DatabaseUnavailableError) {
         return {
